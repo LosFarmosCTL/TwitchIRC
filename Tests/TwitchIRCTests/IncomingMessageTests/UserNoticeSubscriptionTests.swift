@@ -53,5 +53,19 @@ final class UserNoticeSubscriptionTests: XCTestCase {
     XCTAssertNil(info.gifterID)
     XCTAssertNil(info.gifterLogin)
     XCTAssertNil(info.gifterName)
+    XCTAssertFalse(info.isFreeTrial)
+  }
+
+  func testFreeTrialSub() throws {
+    let string =
+      #"@badge-info=;badges=;color=;display-name=ronni;emotes=;id=trial-sub;login=ronni;msg-id=sub;msg-param-cumulative-months=1;msg-param-is-free-trial=true;msg-param-should-share-streak=0;msg-param-sub-plan=1000;msg-param-sub-plan-name=Tier1;room-id=1337;system-msg=ronni\ssubscribed;tmi-sent-ts=1507246572675;user-id=1337;vip=0 :tmi.twitch.tv USERNOTICE #dallas"#
+
+    let userNotice: UserNotice = try TestUtils.parseAndUnwrap(string: string)
+    let info: Action.SubInfo = try unwrapInnerValue(action: userNotice.kind)
+
+    XCTAssertTrue(info.isFreeTrial)
+    XCTAssertTrue(
+      userNotice.parsingLeftovers.isEmpty,
+      "Non-empty parsing left-overs: \(userNotice.parsingLeftovers)")
   }
 }

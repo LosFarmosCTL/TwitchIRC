@@ -72,7 +72,7 @@ final class SharedChatTests: XCTestCase {
 
   func testSharedResubNotice() throws {
     let string =
-      #"@badge-info=;badges=staff/1;color=#008000;display-name=ronni;emotes=;id=local-notice;login=ronni;msg-id=sharedchatnotice;msg-param-cumulative-months=6;msg-param-streak-months=2;msg-param-should-share-streak=1;msg-param-sub-plan=Prime;msg-param-sub-plan-name=Prime;room-id=197886470;source-badge-info=subscriber/6;source-badges=staff/1,subscriber/6;source-id=source-notice;source-msg-id=resub;source-room-id=12826;system-msg=ronni\shas\ssubscribed\sfor\s6\smonths!;tmi-sent-ts=1507246572675;user-id=1337;vip=0 :tmi.twitch.tv USERNOTICE #twitchrivals :Great stream -- keep it up!"#
+      #"@badge-info=;badges=staff/1;color=#008000;display-name=ronni;emotes=;id=local-notice;login=ronni;msg-id=sharedchatnotice;msg-param-cumulative-months=6;msg-param-is-free-trial=true;msg-param-streak-months=2;msg-param-should-share-streak=1;msg-param-sub-plan=Prime;msg-param-sub-plan-name=Prime;room-id=197886470;source-badge-info=subscriber/6;source-badges=staff/1,subscriber/6;source-id=source-notice;source-msg-id=resub;source-room-id=12826;system-msg=ronni\shas\ssubscribed\sfor\s6\smonths!;tmi-sent-ts=1507246572675;user-id=1337;vip=0 :tmi.twitch.tv USERNOTICE #twitchrivals :Great stream -- keep it up!"#
 
     let userNotice: UserNotice = try TestUtils.parseAndUnwrap(string: string)
 
@@ -105,6 +105,7 @@ final class SharedChatTests: XCTestCase {
     XCTAssertEqual(info.shouldShareStreak, true)
     XCTAssertEqual(info.subPlan, .prime)
     XCTAssertEqual(info.subPlanName, "Prime")
+    XCTAssertTrue(info.isFreeTrial)
   }
 
   func testSharedGiftNoticeWithoutUserMessage() throws {

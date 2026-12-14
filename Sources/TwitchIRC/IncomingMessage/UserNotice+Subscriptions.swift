@@ -36,6 +36,8 @@ extension UserNotice.Kind {
     public private(set) var goalTargetContributions: String?
     /// IRC tag: `msg-param-goal-user-contributions`. Nil when absent.
     public private(set) var goalUserContributions: String?
+    /// IRC tag: `msg-param-is-free-trial`. `false` when absent.
+    public private(set) var isFreeTrial: Bool
 
     public init(
       cumulativeMonths: UInt,
@@ -51,7 +53,8 @@ extension UserNotice.Kind {
       goalCurrentContributions: String? = nil,
       goalDescription: String? = nil,
       goalTargetContributions: String? = nil,
-      goalUserContributions: String? = nil
+      goalUserContributions: String? = nil,
+      isFreeTrial: Bool = false
     ) {
       self.cumulativeMonths = cumulativeMonths
       self.shouldShareStreak = shouldShareStreak
@@ -67,6 +70,7 @@ extension UserNotice.Kind {
       self.goalDescription = goalDescription
       self.goalTargetContributions = goalTargetContributions
       self.goalUserContributions = goalUserContributions
+      self.isFreeTrial = isFreeTrial
     }
 
     internal init() {
@@ -103,7 +107,8 @@ extension UserNotice.Kind {
           for: "msg-param-goal-current-contributions"),
         goalDescription: parser.optionalString(for: "msg-param-goal-description"),
         goalTargetContributions: parser.optionalString(for: "msg-param-goal-target-contributions"),
-        goalUserContributions: parser.optionalString(for: "msg-param-goal-user-contributions")
+        goalUserContributions: parser.optionalString(for: "msg-param-goal-user-contributions"),
+        isFreeTrial: parser.bool(for: "msg-param-is-free-trial")
       )
     }
   }
@@ -139,6 +144,8 @@ extension UserNotice.Kind {
     public private(set) var gifterLogin: String?
     /// IRC tag: `msg-param-gifter-name`. Nil when absent.
     public private(set) var gifterName: String?
+    /// IRC tag: `msg-param-is-free-trial`. `false` when absent.
+    public private(set) var isFreeTrial: Bool
 
     public init(
       cumulativeMonths: UInt,
@@ -155,7 +162,8 @@ extension UserNotice.Kind {
       giftMonths: UInt? = nil,
       gifterID: String? = nil,
       gifterLogin: String? = nil,
-      gifterName: String? = nil
+      gifterName: String? = nil,
+      isFreeTrial: Bool = false
     ) {
       self.cumulativeMonths = cumulativeMonths
       self.shouldShareStreak = shouldShareStreak
@@ -172,6 +180,7 @@ extension UserNotice.Kind {
       self.gifterID = gifterID
       self.gifterLogin = gifterLogin
       self.gifterName = gifterName
+      self.isFreeTrial = isFreeTrial
     }
 
     internal init() {
@@ -209,7 +218,8 @@ extension UserNotice.Kind {
         giftMonths: parser.optionalUInt(for: "msg-param-gift-months"),
         gifterID: parser.optionalNonEmptyString(for: "msg-param-gifter-id"),
         gifterLogin: parser.optionalString(for: "msg-param-gifter-login"),
-        gifterName: parser.optionalString(for: "msg-param-gifter-name")
+        gifterName: parser.optionalString(for: "msg-param-gifter-name"),
+        isFreeTrial: parser.bool(for: "msg-param-is-free-trial")
       )
     }
   }
@@ -229,6 +239,7 @@ extension UserNotice.Kind.SubInfo {
     ["msg-param-goal-description"],
     ["msg-param-goal-target-contributions"],
     ["msg-param-goal-user-contributions"],
+    ["msg-param-is-free-trial"],
   ]
 }
 
@@ -246,5 +257,6 @@ extension UserNotice.Kind.ReSubInfo {
     ["msg-param-gifter-id"],
     ["msg-param-gifter-login"],
     ["msg-param-gifter-name"],
+    ["msg-param-is-free-trial"],
   ]
 }

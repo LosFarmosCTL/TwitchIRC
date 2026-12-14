@@ -5,6 +5,12 @@ Successful CI on main prepares a draft release; publishing remains manual. -->
 
 ## Unreleased
 
+## 2.2.0
+
+- Add `isFreeTrial` to `UserNotice.Kind.SubInfo` and `ReSubInfo`, parsed from
+  `msg-param-is-free-trial` (`false` when absent), including in Shared Chat
+  `sub` and `resub` notices.
+
 ## 2.1.0
 
 - Accept `msg-param-recipient-name` as a fallback and lowercase `prime` as a
