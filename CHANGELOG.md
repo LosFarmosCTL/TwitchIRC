@@ -5,6 +5,12 @@ Successful CI on main prepares a draft release; publishing remains manual. -->
 
 ## Unreleased
 
+- Add `userLogin` to `Whisper`, parsed from the IRC sender prefix, with a
+  default value in `Whisper.init` for source compatibility.
+- Fix `Whisper` tag parsing so the sender prefix is split cleanly before tag
+  decoding regardless of tag order, and preserve message text when no leading
+  colon is present.
+
 ## 2.2.0
 
 - Add `isFreeTrial` to `UserNotice.Kind.SubInfo` and `ReSubInfo`, parsed from

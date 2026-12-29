@@ -38,4 +38,15 @@ final class MessageConstructionTests: XCTestCase {
     XCTAssertEqual(anniversary.months, 12)
     XCTAssertEqual(notice.channel, "channel")
   }
+
+  func testPublicWhisperConstruction() {
+    let withoutLogin = Whisper(
+      receiver: "recipient", message: "Hello", displayName: "Sender", userID: "123")
+    XCTAssertEqual(withoutLogin.userLogin, "")
+
+    let withLogin = Whisper(
+      receiver: "recipient", message: "Hello", displayName: "Sender", userLogin: "sender",
+      userID: "123")
+    XCTAssertEqual(withLogin.userLogin, "sender")
+  }
 }
