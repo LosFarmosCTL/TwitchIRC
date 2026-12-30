@@ -1,5 +1,5 @@
 extension UserNotice.Kind {
-  public enum SubPlan: String, Sendable {
+  public enum SubPlan: String, Sendable, Hashable {
     case followersTier = ""
     case tier1 = "1000"
     case tier2 = "2000"
@@ -7,7 +7,7 @@ extension UserNotice.Kind {
     case prime = "Prime"
   }
 
-  public struct SubInfo: Sendable {
+  public struct SubInfo: Sendable, Hashable {
     /// IRC tag: `msg-param-cumulative-months`.
     public private(set) var cumulativeMonths: UInt
     /// IRC tag: `msg-param-should-share-streak`. Nil when absent.
@@ -113,7 +113,7 @@ extension UserNotice.Kind {
     }
   }
 
-  public struct ReSubInfo: Sendable {
+  public struct ReSubInfo: Sendable, Hashable {
     /// IRC tag: `msg-param-cumulative-months`.
     public private(set) var cumulativeMonths: UInt
     /// IRC tag: `msg-param-should-share-streak`. Nil when absent.

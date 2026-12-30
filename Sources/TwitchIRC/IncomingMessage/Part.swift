@@ -41,7 +41,4 @@ public struct Part {
   }
 }
 
-// MARK: - Sendable conformance
-#if swift(>=5.5)
-  extension Part: Sendable {}
-#endif
+extension Part: Sendable, Hashable {}

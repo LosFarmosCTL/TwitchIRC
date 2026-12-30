@@ -90,8 +90,5 @@ public struct Notice {
   }
 }
 
-// MARK: - Sendable conformances
-#if swift(>=5.5)
-  extension Notice: Sendable {}
-  extension Notice.Kind: Sendable {}
-#endif
+extension Notice: Sendable, Hashable {}
+extension Notice.Kind: Sendable, Hashable {}

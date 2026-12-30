@@ -13,7 +13,4 @@ public enum Capability: CaseIterable {
   }
 }
 
-// MARK: - Sendable conformance
-#if swift(>=5.5)
-  extension Capability: Sendable {}
-#endif
+extension Capability: Sendable, Hashable {}

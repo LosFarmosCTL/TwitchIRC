@@ -1,8 +1,8 @@
 /// The IRC envelope before Twitch-specific payload decoding.
 /// Tag values remain escaped exactly as sent; tag order and duplicates are preserved.
-public struct RawIRCMessage: Sendable {
+public struct RawIRCMessage: Sendable, Hashable {
   /// A raw tag. A nil value means the tag had no equals sign; an empty string means `key=`.
-  public struct Tag: Sendable, Equatable {
+  public struct Tag: Sendable, Hashable {
     public let name: String
     public let value: String?
   }
@@ -118,5 +118,19 @@ public struct RawIRCMessage: Sendable {
     guard prefix.contains("!"), prefix.hasSuffix(suffix) else { return tagText + ":" }
     let sender = String(prefix.dropLast(suffix.count - 1))
     return tagText + ":" + sender
+  }
+
+  public static func == (lhs: Self, rhs: Self) -> Bool {
+    lhs.tags == rhs.tags
+      && lhs.prefix == rhs.prefix
+      && lhs.command == rhs.command
+      && lhs.parameters == rhs.parameters
+  }
+
+  public func hash(into hasher: inout Hasher) {
+    hasher.combine(tags)
+    hasher.combine(prefix)
+    hasher.combine(command)
+    hasher.combine(parameters)
   }
 }

@@ -74,7 +74,4 @@ public struct RoomState {
   }
 }
 
-// MARK: - Sendable conformance
-#if swift(>=5.5)
-  extension RoomState: Sendable {}
-#endif
+extension RoomState: Sendable, Hashable {}

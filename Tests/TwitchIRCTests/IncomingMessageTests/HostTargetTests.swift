@@ -37,11 +37,6 @@ final class HostTargetTests: XCTestCase {
 
     XCTAssertEqual(hostTarget.channel, "twitchdev")
     XCTAssertEqual(hostTarget.numberOfViewers, nil)
-    XCTAssertTrue(hostTarget.action == .stop)
+    XCTAssertEqual(hostTarget.action, .stop)
   }
-}
-
-// MARK: - Equatable for `HostTarget.Action` (basically)
-private func == (lhs: HostTarget.Action, rhs: HostTarget.Action) -> Bool {
-  "\(lhs)" == "\(rhs)"
 }

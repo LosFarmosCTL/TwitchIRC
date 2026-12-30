@@ -348,13 +348,10 @@ public struct PrivateMessage: MessageWithBadges {
   }
 }
 
-// MARK: - Sendable conformances
-#if swift(>=5.5)
-  extension PrivateMessage: Sendable {}
-  extension PrivateMessage.ReplyParent: Sendable {}
-  extension PrivateMessage.ReplyThreadParent: Sendable {}
-  extension PrivateMessage.PinnedChat: Sendable {}
-#endif
+extension PrivateMessage: Sendable, Hashable {}
+extension PrivateMessage.ReplyParent: Sendable, Hashable {}
+extension PrivateMessage.ReplyThreadParent: Sendable, Hashable {}
+extension PrivateMessage.PinnedChat: Sendable, Hashable {}
 
 extension PrivateMessage.ReplyParent {
   init?(parser: inout ParametersParser) {

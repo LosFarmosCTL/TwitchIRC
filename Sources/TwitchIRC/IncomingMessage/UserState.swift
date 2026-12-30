@@ -76,7 +76,4 @@ public struct UserState: MessageWithBadges {
   }
 }
 
-// MARK: - Sendable conformance
-#if swift(>=5.5)
-  extension UserState: Sendable {}
-#endif
+extension UserState: Sendable, Hashable {}

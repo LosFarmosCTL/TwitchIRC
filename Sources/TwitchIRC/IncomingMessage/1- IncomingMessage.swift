@@ -41,4 +41,4 @@ public enum IncomingMessage {
 
 }
 
-extension IncomingMessage: Sendable {}
+extension IncomingMessage: Sendable, Hashable {}

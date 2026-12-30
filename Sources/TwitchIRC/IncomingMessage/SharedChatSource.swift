@@ -37,7 +37,4 @@ public struct SharedChatSource: MessageWithBadges {
   }
 }
 
-// MARK: - Sendable conformance
-#if swift(>=5.5)
-  extension SharedChatSource: Sendable {}
-#endif
+extension SharedChatSource: Sendable, Hashable {}

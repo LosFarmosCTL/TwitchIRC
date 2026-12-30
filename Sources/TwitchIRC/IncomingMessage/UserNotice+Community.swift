@@ -1,5 +1,5 @@
 extension UserNotice.Kind {
-  public struct RaidInfo: Sendable {
+  public struct RaidInfo: Sendable, Hashable {
     /// IRC tag: `msg-param-displayName`.
     public private(set) var displayName: String
     /// IRC tag: `msg-param-login`.
@@ -39,7 +39,7 @@ extension UserNotice.Kind {
     }
   }
 
-  public struct CommunityPayForwardInfo: Sendable {
+  public struct CommunityPayForwardInfo: Sendable, Hashable {
     /// IRC tag: `msg-param-prior-gifter-anonymous`.
     public private(set) var priorGifterAnonymous: Bool
     /// IRC tag: `msg-param-prior-gifter-display-name`. Nil when absent.
@@ -79,7 +79,7 @@ extension UserNotice.Kind {
     }
   }
 
-  public struct StandardPayForwardInfo: Sendable {
+  public struct StandardPayForwardInfo: Sendable, Hashable {
     /// IRC tag: `msg-param-prior-gifter-anonymous`.
     public private(set) var priorGifterAnonymous: Bool
     /// IRC tag: `msg-param-prior-gifter-display-name`. Nil when absent.

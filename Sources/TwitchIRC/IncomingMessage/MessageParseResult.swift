@@ -1,6 +1,6 @@
 /// The result of processing one nonempty IRC line, including undecodable lines.
-public struct MessageParseResult: Sendable {
-  public enum Outcome: Sendable {
+public struct MessageParseResult: Sendable, Hashable {
+  public enum Outcome: Sendable, Hashable {
     case parsed(IncomingMessage)
     /// The envelope is readable, but its command has no typed decoder.
     case unsupported

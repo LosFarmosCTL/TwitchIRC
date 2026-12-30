@@ -1,6 +1,6 @@
 extension Notice {
   /// A recognized notice code from the IRC `msg-id` tag.
-  public enum Code: String, CaseIterable, Sendable {
+  public enum Code: String, CaseIterable, Sendable, Hashable {
     /// <user> is already banned in this channel.
     case alreadyBanned = "alreadybanned"
     /// This room is not in emote-only mode.

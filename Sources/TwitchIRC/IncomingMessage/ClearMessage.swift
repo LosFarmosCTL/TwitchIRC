@@ -70,7 +70,4 @@ public struct ClearMessage {
   }
 }
 
-// MARK: - Sendable conformance
-#if swift(>=5.5)
-  extension ClearMessage: Sendable {}
-#endif
+extension ClearMessage: Sendable, Hashable {}

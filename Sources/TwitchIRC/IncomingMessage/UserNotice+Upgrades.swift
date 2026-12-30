@@ -1,5 +1,5 @@
 extension UserNotice.Kind {
-  public struct PrimePaidUpgradeInfo: Sendable {
+  public struct PrimePaidUpgradeInfo: Sendable, Hashable {
     /// IRC tag: `msg-param-sub-plan`.
     public private(set) var subPlan: SubPlan?
 
@@ -17,7 +17,7 @@ extension UserNotice.Kind {
     }
   }
 
-  public struct GiftPaidUpgradeInfo: Sendable {
+  public struct GiftPaidUpgradeInfo: Sendable, Hashable {
     /// IRC tag: `msg-param-promo-gift-total`. Nil when absent.
     public private(set) var promoGiftTotal: UInt?
     /// IRC tag: `msg-param-promo-name`. Nil when absent.
@@ -57,7 +57,7 @@ extension UserNotice.Kind {
     }
   }
 
-  public struct AnonGiftPaidUpgradeInfo: Sendable {
+  public struct AnonGiftPaidUpgradeInfo: Sendable, Hashable {
     /// IRC tag: `msg-param-promo-gift-total`. Nil when absent.
     public private(set) var promoGiftTotal: UInt?
     /// IRC tag: `msg-param-promo-name`. Nil when absent.
