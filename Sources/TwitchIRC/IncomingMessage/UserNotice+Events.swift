@@ -1,5 +1,5 @@
 extension UserNotice.Kind {
-  public struct MidnightSquidInfo: Sendable {
+  public struct MidnightSquidInfo: Sendable, Hashable {
     /// IRC tag: `msg-param-amount`.
     public private(set) var amount: UInt
     /// IRC tag: `msg-param-currency`.
@@ -51,7 +51,7 @@ extension UserNotice.Kind {
     }
   }
 
-  public struct CharityDonationInfo: Sendable {
+  public struct CharityDonationInfo: Sendable, Hashable {
     /// IRC tag: `msg-param-charity-name`.
     public private(set) var charityName: String
     /// IRC tag: `msg-param-donation-amount`.
@@ -91,7 +91,7 @@ extension UserNotice.Kind {
     }
   }
 
-  public struct ModiversaryInfo: Sendable {
+  public struct ModiversaryInfo: Sendable, Hashable {
     /// Total number of months the user has been a moderator in this channel.
     /// IRC tag: `msg-param-months`.
     public private(set) var months = UInt()
@@ -105,7 +105,7 @@ extension UserNotice.Kind {
     }
   }
 
-  public struct ViewerMilestoneInfo: Sendable {
+  public struct ViewerMilestoneInfo: Sendable, Hashable {
     /// IRC tag: `msg-param-category`.
     public private(set) var category: String
     /// IRC tag: `msg-param-id`.

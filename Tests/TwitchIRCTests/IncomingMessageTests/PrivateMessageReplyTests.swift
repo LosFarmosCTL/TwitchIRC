@@ -82,11 +82,11 @@ final class PrivateMessageReplyTests: XCTestCase {
             "Clash Royale API está de vuelta PogChamp PogChamp . Si hubo un mantenimiento o una interrupción del servicio, ya debería haber terminado. Royale Alchemist necesitará entre 5 y 1     0 minutos para recuperarse por completo | @Pompeyo4",
           id: "0e772349-8bcd-42cb-9c91-1c9eece83af8", userID: "684111155")
     )
-    XCTAssertTrue(
-      try XCTUnwrap(msg.replyThreadParent)
-        == .init(
-          userLogin: "royalealchemist", messageID: "0e772349-8bcd-42cb-9c91-1c9eece83af8",
-          displayName: "", userID: ""))
+    XCTAssertEqual(
+      msg.replyThreadParent,
+      .init(
+        userLogin: "royalealchemist", messageID: "0e772349-8bcd-42cb-9c91-1c9eece83af8",
+        displayName: nil, userID: nil))
     XCTAssertNil(msg.pinnedChat)
     XCTAssertTrue(
       msg.parsingLeftovers.isEmpty, "Non-empty parsing left-overs: \(msg.parsingLeftovers)")

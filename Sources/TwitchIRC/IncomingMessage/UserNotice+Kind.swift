@@ -1,6 +1,6 @@
 extension UserNotice {
   /// A typed notice category decoded from the IRC `msg-id` tag.
-  public enum Kind: Sendable {
+  public enum Kind: Sendable, Hashable {
     case sub(SubInfo)
     case resub(ReSubInfo)
     case subGift(SubGiftInfo)

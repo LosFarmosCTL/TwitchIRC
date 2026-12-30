@@ -31,7 +31,4 @@ public struct UnknownCommand {
   }
 }
 
-// MARK: - Sendable conformance
-#if swift(>=5.5)
-  extension UnknownCommand: Sendable {}
-#endif
+extension UnknownCommand: Sendable, Hashable {}

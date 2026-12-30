@@ -73,7 +73,4 @@ public enum OutgoingMessage {
   }
 }
 
-// MARK: - Sendable conformance
-#if swift(>=5.5)
-  extension OutgoingMessage: Sendable {}
-#endif
+extension OutgoingMessage: Sendable, Hashable {}

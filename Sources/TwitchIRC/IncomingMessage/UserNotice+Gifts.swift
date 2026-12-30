@@ -1,5 +1,5 @@
 extension UserNotice.Kind {
-  public struct SubGiftInfo: Sendable {
+  public struct SubGiftInfo: Sendable, Hashable {
     /// IRC tag: `msg-param-months`.
     public private(set) var months: UInt
     /// IRC tag: `msg-param-recipient-display-name`.
@@ -118,7 +118,7 @@ extension UserNotice.Kind {
     }
   }
 
-  public struct SubMysteryGiftInfo: Sendable {
+  public struct SubMysteryGiftInfo: Sendable, Hashable {
     /// IRC tag: `msg-param-mass-gift-count`.
     public private(set) var massGiftCount: UInt
     /// IRC tag: `msg-param-origin-id`. Nil when absent.

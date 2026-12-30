@@ -172,4 +172,4 @@ public struct UserNotice: MessageWithBadges {
   }
 }
 
-extension UserNotice: Sendable {}
+extension UserNotice: Sendable, Hashable {}

@@ -1,7 +1,7 @@
 /// A Twitch IRC `CAP` response acknowledging or rejecting capability requests.
-public struct Capabilities: Sendable {
+public struct Capabilities: Sendable, Hashable {
   /// The IRC `CAP` subcommand describing the result of a capability request.
-  public enum Response: String, Sendable {
+  public enum Response: String, Sendable, Hashable {
     /// The server accepted the capabilities (`ACK`).
     case acknowledged = "ACK"
     /// The server rejected the capabilities (`NAK`).

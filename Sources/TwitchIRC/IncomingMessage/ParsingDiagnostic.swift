@@ -1,5 +1,5 @@
 /// A recoverable payload issue, unsupported command, or fatal line-decoding problem.
-public enum ParsingDiagnostic: Sendable, Equatable {
+public enum ParsingDiagnostic: Sendable, Hashable {
   case malformedMessage(reason: String)
   case unsupportedCommand(command: String)
   case missingTag(name: String)
@@ -7,7 +7,7 @@ public enum ParsingDiagnostic: Sendable, Equatable {
   /// A tag not consumed by the typed payload decoder. This is not a parsing failure.
   case unusedTag(name: String, value: String?)
 
-  public enum Severity: Sendable, Equatable {
+  public enum Severity: Sendable, Hashable {
     case information
     case warning
     case error

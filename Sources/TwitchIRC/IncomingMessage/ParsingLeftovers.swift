@@ -54,9 +54,6 @@ public struct ParsingLeftovers {
   }
 }
 
-// MARK: - Sendable conformances
-#if swift(>=5.5)
-  extension ParsingLeftovers: Sendable {}
-  extension ParsingLeftovers.UnusedPair: Sendable {}
-  extension ParsingLeftovers.UnparsedKey: Sendable {}
-#endif
+extension ParsingLeftovers: Sendable, Hashable {}
+extension ParsingLeftovers.UnusedPair: Sendable, Hashable {}
+extension ParsingLeftovers.UnparsedKey: Sendable, Hashable {}

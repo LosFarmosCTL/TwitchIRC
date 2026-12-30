@@ -12,6 +12,11 @@ Successful CI on main prepares a draft release; publishing remains manual. -->
   colon is present.
 - Add `animationID` to `PrivateMessage`, parsed from `animation-id` (`nil` when
   absent or empty) for Bits Power-Ups Message Effects.
+- Add `Equatable` and `Hashable` conformances across all public value types
+  (`IncomingMessage`, `OutgoingMessage`, `PrivateMessage` and its nested types,
+  `UserNotice` and its `Kind` / payload types, `MessageParseResult`,
+  `RawIRCMessage`, `ParsingLeftovers`, `ParsingDiagnostic`, `SharedChatSource`,
+  and the remaining incoming message models).
 
 ## 2.2.0
 

@@ -41,7 +41,4 @@ public struct Join {
   }
 }
 
-// MARK: - Sendable conformance
-#if swift(>=5.5)
-  extension Join: Sendable {}
-#endif
+extension Join: Sendable, Hashable {}

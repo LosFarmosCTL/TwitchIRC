@@ -57,8 +57,5 @@ public struct HostTarget {
   }
 }
 
-// MARK: - Sendable conformances
-#if swift(>=5.5)
-  extension HostTarget: Sendable {}
-  extension HostTarget.Action: Sendable {}
-#endif
+extension HostTarget: Sendable, Hashable {}
+extension HostTarget.Action: Sendable, Hashable {}
