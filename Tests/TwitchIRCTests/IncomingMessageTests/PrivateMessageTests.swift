@@ -211,4 +211,52 @@ final class PrivateMessageTests: XCTestCase {
     XCTAssertTrue(
       msg.parsingLeftovers.isEmpty, "Non-empty parsing left-overs: \(msg.parsingLeftovers)")
   }
+
+  func testAnimationIDPresent() throws {
+    let string =
+      "@animation-id=simmer;badge-info=;badges=;bits=100;color=#1E90FF;display-name=viewer;emotes=;first-msg=0;flags=;id=f1f6a6c3-7d5b-4a8e-9b2c-1234567890ab;mod=0;msg-id=animated-message;returning-chatter=0;room-id=1337;subscriber=0;tmi-sent-ts=1700000000000;turbo=0;user-id=42;user-type= :viewer!viewer@viewer.tmi.twitch.tv PRIVMSG #ronni :hello shimmer"
+
+    let msg: PrivateMessage = try TestUtils.parseAndUnwrap(string: string)
+
+    XCTAssertEqual(msg.messageType, "animated-message")
+    XCTAssertEqual(msg.animationID, "simmer")
+    XCTAssertEqual(msg.bits, "100")
+    XCTAssertEqual(msg.message, "hello shimmer")
+    XCTAssertTrue(
+      msg.parsingLeftovers.isEmpty, "Non-empty parsing left-overs: \(msg.parsingLeftovers)")
+  }
+
+  func testAnimationIDEmpty() throws {
+    let string =
+      "@animation-id=;badge-info=;badges=;color=#1E90FF;display-name=viewer;emotes=;first-msg=0;flags=;id=f1f6a6c3-7d5b-4a8e-9b2c-1234567890ac;mod=0;msg-id=animated-message;returning-chatter=0;room-id=1337;subscriber=0;tmi-sent-ts=1700000000001;turbo=0;user-id=42;user-type= :viewer!viewer@viewer.tmi.twitch.tv PRIVMSG #ronni :empty animation"
+
+    let msg: PrivateMessage = try TestUtils.parseAndUnwrap(string: string)
+
+    XCTAssertEqual(msg.messageType, "animated-message")
+    XCTAssertNil(msg.animationID)
+    XCTAssertTrue(
+      msg.parsingLeftovers.isEmpty, "Non-empty parsing left-overs: \(msg.parsingLeftovers)")
+  }
+
+  func testAnimationIDAbsent() throws {
+    let string =
+      "@badge-info=;badges=;color=#1E90FF;display-name=viewer;emotes=;first-msg=0;flags=;id=f1f6a6c3-7d5b-4a8e-9b2c-1234567890ad;mod=0;returning-chatter=0;room-id=1337;subscriber=0;tmi-sent-ts=1700000000002;turbo=0;user-id=42;user-type= :viewer!viewer@viewer.tmi.twitch.tv PRIVMSG #ronni :plain message"
+
+    let msg: PrivateMessage = try TestUtils.parseAndUnwrap(string: string)
+
+    XCTAssertNil(msg.animationID)
+    XCTAssertTrue(
+      msg.parsingLeftovers.isEmpty, "Non-empty parsing left-overs: \(msg.parsingLeftovers)")
+  }
+
+  func testAnimationIDDecodesIRCv3Escapes() throws {
+    let string =
+      #"@animation-id=rainbow\seclipse;badge-info=;badges=;color=#1E90FF;display-name=viewer;emotes=;first-msg=0;flags=;id=f1f6a6c3-7d5b-4a8e-9b2c-1234567890ae;mod=0;msg-id=animated-message;returning-chatter=0;room-id=1337;subscriber=0;tmi-sent-ts=1700000000003;turbo=0;user-id=42;user-type= :viewer!viewer@viewer.tmi.twitch.tv PRIVMSG #ronni :escaped animation"#
+
+    let msg: PrivateMessage = try TestUtils.parseAndUnwrap(string: string)
+
+    XCTAssertEqual(msg.animationID, "rainbow eclipse")
+    XCTAssertTrue(
+      msg.parsingLeftovers.isEmpty, "Non-empty parsing left-overs: \(msg.parsingLeftovers)")
+  }
 }
