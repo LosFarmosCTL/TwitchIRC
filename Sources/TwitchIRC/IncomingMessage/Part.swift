@@ -18,9 +18,9 @@ public struct Part {
     guard contentLhs.first == ":", contentLhs.last == "." else {
       return nil
     }
-    /// check for ":" behind and "." after
+    // check for ":" behind and "." after
 
-    /// this will be in form `<user>!<user>@<user>`
+    // this will be in form `<user>!<user>@<user>`
     let nameContainer = contentLhs.dropFirst().dropLast()
     guard let (name1, nameRhs) = nameContainer.componentsOneSplit(separatedBy: "!"),
       let (name2, name3) = nameRhs.componentsOneSplit(separatedBy: "@"),

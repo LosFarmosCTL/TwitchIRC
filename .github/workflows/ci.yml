@@ -42,21 +42,20 @@ jobs:
 
   lint:
     name: Lint
-    runs-on: xcode-27
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - name: Check out package
         uses: actions/checkout@v7
-      - name: Install SwiftLint
-        run: brew install swiftlint
       - name: Check lint (including warnings)
         run: |
-          swiftlint version
-          git ls-files -z -- '*.swift' | xargs -0 swiftlint lint --strict --reporter github-actions-logging
+          docker run --rm ghcr.io/realm/swiftlint:latest version
+          git ls-files -z -- '*.swift' | xargs -0 docker run --rm -v "$PWD:$PWD" -w "$PWD" ghcr.io/realm/swiftlint:latest lint --strict --reporter github-actions-logging
 
   format:
     name: Check formatting
-    runs-on: xcode-27
+    runs-on: ubuntu-latest
+    container: swift:6.4
     timeout-minutes: 15
     steps:
       - name: Check out package
@@ -64,7 +63,7 @@ jobs:
       - name: Check formatting
         run: |
           swift --version
-          git ls-files -z -- '*.swift' | xargs -0 swift format lint --strict --configuration .swift-format
+          git -c safe.directory="$PWD" ls-files -z -- '*.swift' | xargs -0 swift format lint --strict --configuration .swift-format
 
   release-draft:
     name: Prepare release draft

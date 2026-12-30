@@ -114,9 +114,9 @@ public struct RawIRCMessage: Sendable {
           tag.name + (tag.value.map { "=\($0)" } ?? "")
         }.joined(separator: ";") + " "
     guard let prefix else { return tagText }
-    guard prefix.contains("!") else { return tagText + ":" }
-    let suffix = "tmi.twitch.tv"
-    let sender = prefix.hasSuffix(suffix) ? String(prefix.dropLast(suffix.count)) : prefix
+    let suffix = ".tmi.twitch.tv"
+    guard prefix.contains("!"), prefix.hasSuffix(suffix) else { return tagText + ":" }
+    let sender = String(prefix.dropLast(suffix.count - 1))
     return tagText + ":" + sender
   }
 }

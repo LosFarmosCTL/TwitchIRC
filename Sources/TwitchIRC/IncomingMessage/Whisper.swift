@@ -1,3 +1,4 @@
+/// A Twitch `WHISPER` message.
 public struct Whisper: MessageWithBadges {
 
   /// The receiver of this whisper. All lowercased.
@@ -13,6 +14,8 @@ public struct Whisper: MessageWithBadges {
   /// Sender's display name with uppercased/Han characters.
   /// IRC tag: `display-name`.
   public private(set) var displayName = String()
+  /// Sender's name with no uppercased/Han characters.
+  public private(set) var userLogin = String()
   /// Sender's emotes.
   /// IRC tag: `emotes`; offsets refer to this message's exposed text.
   public private(set) var emotes = [Emote]()
@@ -31,18 +34,29 @@ public struct Whisper: MessageWithBadges {
   internal init() {}
 
   init?(contentLhs: String, contentRhs: String) {
-    guard let (receiver, message) = contentRhs.componentsOneSplit(separatedBy: " ") else {
+    guard let (receiver, message) = contentRhs.componentsOneSplit(separatedBy: " "),
+      !receiver.isEmpty, receiver.first != ":", !message.isEmpty,
+      let (infoPart, userLoginPart) = contentLhs.componentsOneSplit(separatedBy: " :"),
+      infoPart.first == "@",
+      let userLogin = Self.parseSender(userLoginPart)
+    else {
       return nil
     }
     /// separating with " ", then lhs is the receiver and rhs is the actual message
 
     self.receiver = receiver
-    /// `.unicodeScalars.dropFirst()` to remove ":", `componentsOneSplit(separatedBy: " :")`
-    /// and other normal methods like a simple `.dropFirst()` fail in rare cases.
-    /// Remove `.unicodeScalars` of `PrivateMessage`'s `message` and run tests to find out.
-    self.message = String(message.unicodeScalars.dropFirst())
+    /// Remove colon prefix if present.
+    if message.unicodeScalars.first == ":" {
+      /// `.unicodeScalars.dropFirst()` to remove ":", `componentsOneSplit(separatedBy: " :")`
+      /// and other normal methods like a simple `.dropFirst()` fail in rare cases.
+      /// Remove `.unicodeScalars` of `PrivateMessage`'s `message` and run tests to find out.
+      self.message = String(message.unicodeScalars.dropFirst())
+    } else {
+      self.message = message
+    }
+    self.userLogin = userLogin
 
-    var parser = ParametersParser(String(contentLhs.dropLast(2).dropFirst()))
+    var parser = ParametersParser(String(infoPart.dropFirst()))
 
     self.badges = parser.badges(for: "badges")
     self.color = parser.optionalNonEmptyString(for: "color")
@@ -58,6 +72,21 @@ public struct Whisper: MessageWithBadges {
       excludedUnavailableKeys: ["color", "message-id", "thread-id"]
     )
   }
+
+  private static func parseSender(_ userLoginPart: String) -> String? {
+    /// separates "senderName!senderName@senderName." from what is behind it.
+    guard userLoginPart.last == ".",
+      let (userLogin1, theRest) = userLoginPart.dropLast().componentsOneSplit(separatedBy: "!"),
+      let (userLogin2, userLogin3) = theRest.componentsOneSplit(separatedBy: "@"),
+      !userLogin1.isEmpty,
+      userLogin1 == userLogin2,
+      userLogin2 == userLogin3
+    else {
+      return nil
+    }
+    return String(userLogin1)
+  }
+
   /// Creates a message from its required fields and optional metadata.
   public init(
     receiver: String,
@@ -65,6 +94,7 @@ public struct Whisper: MessageWithBadges {
     badges: [Badge] = [],
     color: String? = nil,
     displayName: String = String(),
+    userLogin: String = String(),
     emotes: [Emote] = [],
     messageID: String? = nil,
     threadID: String? = nil,
@@ -76,6 +106,7 @@ public struct Whisper: MessageWithBadges {
     self.badges = badges
     self.color = color
     self.displayName = displayName
+    self.userLogin = userLogin
     self.emotes = emotes
     self.messageID = messageID
     self.threadID = threadID
