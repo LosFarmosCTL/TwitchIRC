@@ -10,6 +10,8 @@ Successful CI on main prepares a draft release; publishing remains manual. -->
 - Fix `Whisper` tag parsing so the sender prefix is split cleanly before tag
   decoding regardless of tag order, and preserve message text when no leading
   colon is present.
+- Add `animationID` to `PrivateMessage`, parsed from `animation-id` (`nil` when
+  absent or empty) for Bits Power-Ups Message Effects.
 
 ## 2.2.0
 

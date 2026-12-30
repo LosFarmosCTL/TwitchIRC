@@ -19,11 +19,19 @@ final class MessageConstructionTests: XCTestCase {
     let message = PrivateMessage(
       channel: "channel", message: "Hello", userLogin: "viewer",
       id: "message", roomID: "room", userID: "user")
+    XCTAssertNil(message.animationID)
     XCTAssertNil(message.replyParent)
     XCTAssertNil(message.replyThreadParent)
     XCTAssertNil(message.pinnedChat)
     XCTAssertNil(message.source)
     XCTAssertNil(message.timestampMilliseconds)
+
+    let animated = PrivateMessage(
+      channel: "channel", message: "Hello", userLogin: "viewer",
+      messageType: "animated-message", animationID: "cosmic-abyss",
+      id: "message", roomID: "room", userID: "user")
+    XCTAssertEqual(animated.messageType, "animated-message")
+    XCTAssertEqual(animated.animationID, "cosmic-abyss")
   }
 
   func testPublicUserNoticeConstruction() {

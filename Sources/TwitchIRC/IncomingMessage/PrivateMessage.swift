@@ -31,7 +31,6 @@ public struct PrivateMessage: MessageWithBadges {
       self.id = id
       self.userID = userID
     }
-
   }
 
   public struct ReplyThreadParent {
@@ -59,7 +58,6 @@ public struct PrivateMessage: MessageWithBadges {
       self.displayName = displayName
       self.userID = userID
     }
-
   }
 
   public struct PinnedChat {
@@ -91,7 +89,6 @@ public struct PrivateMessage: MessageWithBadges {
       self.isSystemMessage = isSystemMessage
       self.level = level
     }
-
   }
 
   /// Channel's name with no uppercased/Han characters.
@@ -139,6 +136,9 @@ public struct PrivateMessage: MessageWithBadges {
   /// Twitch's message category, distinct from the unique message `id`; nil when absent.
   /// IRC tag: `msg-id`.
   public private(set) var messageType: String?
+  /// Animation effect identifier for Bits Power-Ups Message Effects; nil when absent.
+  /// IRC tag: `animation-id`.
+  public private(set) var animationID: String?
   /// Message's id.
   /// IRC tag: `id`.
   public private(set) var id = String()
@@ -228,7 +228,6 @@ public struct PrivateMessage: MessageWithBadges {
       return nil
     }
     return String(userLogin1)
-
   }
 
   private mutating func parseTags(_ parser: inout ParametersParser) {
@@ -244,6 +243,7 @@ public struct PrivateMessage: MessageWithBadges {
     self.firstMessage = parser.optionalBool(for: "first-msg")
     self.returningChatter = parser.optionalBool(for: "returning-chatter")
     self.messageType = parser.optionalNonEmptyString(for: "msg-id")
+    self.animationID = parser.optionalNonEmptyString(for: "animation-id")
     self.id = parser.string(for: "id")
     self.crowdChantParentMessageID = parser.optionalNonEmptyString(for: "crowd-chant-parent-msg-id")
     self.customRewardID = parser.optionalNonEmptyString(for: "custom-reward-id")
@@ -256,14 +256,13 @@ public struct PrivateMessage: MessageWithBadges {
     self.replyParent = .init(parser: &parser)
     self.replyThreadParent = .init(parser: &parser)
     self.pinnedChat = .init(parser: &parser)
-
   }
 
   private mutating func parseLeftOvers(_ parser: inout ParametersParser) {
     let deprecatedKeys = ["turbo", "mod", "vip", "subscriber", "user-type"]
     let occasionalKeys = [
       ["crowd-chant-parent-msg-id"], ["bits"], ["gifs"], ["emote-only"], ["msg-id"],
-      ["custom-reward-id"], ["client-nonce"], ["flags"], ["first-msg"],
+      ["animation-id"], ["custom-reward-id"], ["client-nonce"], ["flags"], ["first-msg"],
       ["returning-chatter"], ["color"], ["tmi-sent-ts"],
       [
         "reply-parent-display-name", "reply-parent-user-login", "reply-parent-msg-body",
@@ -301,6 +300,7 @@ public struct PrivateMessage: MessageWithBadges {
     firstMessage: Bool? = nil,
     returningChatter: Bool? = nil,
     messageType: String? = nil,
+    animationID: String? = nil,
     id: String,
     crowdChantParentMessageID: String? = nil,
     customRewardID: String? = nil,
@@ -331,6 +331,7 @@ public struct PrivateMessage: MessageWithBadges {
     self.firstMessage = firstMessage
     self.returningChatter = returningChatter
     self.messageType = messageType
+    self.animationID = animationID
     self.id = id
     self.crowdChantParentMessageID = crowdChantParentMessageID
     self.customRewardID = customRewardID
